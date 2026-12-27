@@ -1,0 +1,4 @@
+interface:
+  display_name: "小说大纲编辑器"
+  short_description: "从脑洞排到章纲，追踪钩子、关系和主支线变化，找出读者可能弃书的地方"
+  default_prompt: "用 $novel-outline-editor 帮我编排小说大纲，指出读者最可能停下来的地方，让同一次选择推进剧情和人物关系。"
