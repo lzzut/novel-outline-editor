@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Novel Outline Editor · lzzut",
+    "zh": "小说大纲编辑器 · lzzut"
+  },
+  "plugins": [
+    {
+      "name": "novel-outline-editor-dsh",
+      "title": {
+        "en": "Novel Outline Editor",
+        "zh": "小说大纲编辑器"
+      },
+      "description": {
+        "en": "Plan fiction and trace hooks, relationships and subplots through major events. Check fanfiction against supplied canon.",
+        "zh": "编排卷纲与章纲，追踪重大事件后钩子、人物关系和主支线的变化，检查二创是否出戏。"
+      },
+      "author": "lzzut",
+      "icon": "icon.png",
+      "homepage": "https://github.com/lzzut/novel-outline-editor",
+      "repository": {
+        "url": "https://github.com/lzzut/novel-outline-editor"
+      },
+      "keywords": [
+        "fiction",
+        "novel",
+        "outline",
+        "剧情",
+        "钩子",
+        "二创"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798393263,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/lzzut/novel-outline-editor.git",
+            "commit": "a0ac80e3ace8c9d3fdb9ac9b77ccd48ec6a90803"
+          }
+        }
+      ]
+    }
+  ]
+}
