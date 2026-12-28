@@ -31,6 +31,15 @@
       ],
       "versions": [
         {
+          "version": "0.7.0",
+          "publishTimestamp": 1798446498,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/lzzut/novel-outline-editor.git",
+            "commit": "ba93e4e3d76deece17b434dda1410e108eb0e8c5"
+          }
+        },
+        {
           "version": "0.1.0",
           "publishTimestamp": 1798393263,
           "source": {
