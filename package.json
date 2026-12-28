@@ -1,7 +1,7 @@
 {
   "name": "novel-outline-editor-dsh",
-  "version": "0.1.0",
-  "description": "小说大纲编辑器：诊断追读钩子、人物关系、主支线与伏笔，核对游戏或小说二创结构；面向 DSH 的技能包。",
+  "version": "0.7.0",
+  "description": "小说大纲编辑器：联动大纲与章稿，按需调用 DeepSeek 进行选段分析、检查设定偏离及给出写作建议。",
   "license": "MIT",
   "author": "lzzut",
   "repository": {

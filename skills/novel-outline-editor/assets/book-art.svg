@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-label="大纲本">
+  <rect width="64" height="64" rx="14" fill="#115345"/>
+  <path d="M8 13Q19 10 30 16V53Q19 47 8 50Z" fill="#fffdf2"/>
+  <path d="M34 16Q45 10 56 13V50Q45 47 34 53Z" fill="#fff1d2"/>
+  <path d="M40 9H52V34L46 29L40 34Z" fill="#ff9d54"/>
+  <path d="M13 23Q19 22 25 25M13 31Q19 30 25 33M13 39Q19 38 25 41" fill="none" stroke="#458675" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

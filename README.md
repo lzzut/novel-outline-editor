@@ -1,56 +1,56 @@
 # 小说大纲编辑器 · Novel Outline Editor
 
-**读者还想翻页吗？如果想，是为了谁，在等什么？** 从一句脑洞排出可写的章纲，或审读已有大纲，找出最可能让读者停下的节点。只谈剧情结构和人物选择，不给文笔打分。
+**v0.7.0 下载：** [发布页](https://github.com/lzzut/novel-outline-editor/releases/tag/v0.7.0) · [技能包 novel-outline-editor-skill.zip](https://github.com/lzzut/novel-outline-editor/releases/download/v0.7.0/novel-outline-editor-skill.zip) · [DSH 插件包 novel-outline-editor-dsh-0.7.0.tgz](https://github.com/lzzut/novel-outline-editor/releases/download/v0.7.0/novel-outline-editor-dsh-0.7.0.tgz) · [Markdown 文件 novel-outline-editor-full.md](https://github.com/lzzut/novel-outline-editor/releases/download/v0.7.0/novel-outline-editor-full.md)
 
-[下载 v0.1.0](https://github.com/lzzut/novel-outline-editor/releases/tag/v0.1.0) · [看两份改稿案例](skills/novel-outline-editor/references/原创对照案例.md) · [长篇工作底稿](skills/novel-outline-editor/references/工作底稿.md) · [方法与来源](skills/novel-outline-editor/references/检查表与来源.md) · [MIT](LICENSE)
+其中 `novel-outline-editor-full.md` 是纯文本文件，不是应用，不能直接运行或安装；安装技能和 DSH 插件请使用对应的压缩包。
 
-## 先试一句
+写作页顶栏「外观」默认跟随系统，可选浅色或深色，并会在本地记住；新安装请使用现代浏览器。
 
-> 妹妹瞒着姐姐出海。姐姐用掉了唯一一次开潮门的机会，救她回来。第三章两人喝粥，姐姐替她签了放弃领航员补考的申请，妹妹说“谢谢”。第四章姐姐再次开门救人，第五章妹妹拿到了证。保留喝粥和结局，哪儿会让我弃书？
+一份可以直接改、随时停的大纲本。**总纲 → 前期大纲 → 前期细纲 → 前期章纲** 只是建议顺序。中期和后期各有相同的三层入口，也可以直接点「写正文」。只写准备动笔的那一段就够了。
 
-**编辑意见示例**：我会在“谢谢”那里停下。我等着看姐姐付出这么大代价后，还敢不敢让妹妹自己选。让姐姐把笔递回去，妹妹仍说“谢谢”，但她勾的是补考。下一次遇险，姐姐已不能开门，只能报水深，由妹妹决定是否改走第一章埋下的浅道。
+## 本地应用
 
-一次报数既给了救援必需的信息，也回答了“姐姐还信不信她”。同一难题带着上次的后果回来，才有了下一轮选择。
+安装 Python 3.10 或更新版本，无额外依赖。在仓库根目录执行（把路径改成自己的私有写作目录）：
 
-## 选一个入口
-
-| 使用环境 | 怎么开始 |
-| --- | --- |
-| DeepSeek、Qwen、ChatGPT、Gemini 等纯聊天 | 复制[精简提示词](prompts/quick-start.md)后贴大纲；英文可用 [English prompt](prompts/quick-start.en.md)。 |
-| 支持上传文档的模型 | 上传[完整单文件](https://github.com/lzzut/novel-outline-editor/releases/download/v0.1.0/novel-outline-editor-full.md)，让模型按其中的规则审稿。文件包含底稿、检查表和案例。 |
-| Codex | 把[技能 ZIP](https://github.com/lzzut/novel-outline-editor/releases/download/v0.1.0/novel-outline-editor-skill.zip)解压到 `~/.codex/skills/`，新会话输入 `$novel-outline-editor`。 |
-| Claude Code | 将同一 ZIP 解压到项目的 `.claude/skills/` 或用户的 `~/.claude/skills/`，使用 `/novel-outline-editor`。 |
-| 其他 Agent Skills 客户端 | 将 [novel-outline-editor 目录](skills/novel-outline-editor)放入该客户端指定的技能目录，保留 `SKILL.md` 与 `references/` 的相对位置。 |
-| DeepSeek Harness | 用下方的自定义索引，或下载 [DSH 安装包](https://github.com/lzzut/novel-outline-editor/releases/download/v0.1.0/novel-outline-editor-dsh-0.1.0.tgz)。 |
-
-### DeepSeek Harness
-
-**发现页**：在支持自定义插件索引的 DSH 中启用该功能，打开「插件 → 发现 → 添加索引源」，粘贴下面的地址并搜索“小说大纲编辑器”。这是本项目自己的索引，安装来源固定到对应发行版本的 Git 提交。
-
-```text
-https://raw.githubusercontent.com/lzzut/novel-outline-editor/main/dsh-index.json
+```powershell
+python -B -X utf8 skills/novel-outline-editor/scripts/studio.py "$env:USERPROFILE\Documents\小说大纲\我的书\大纲.json" --new "我的书" --open --idle 90
 ```
 
-**命令行**：在下载包所在目录运行。把 `web` 换成你实际使用的 profile，例如 `desktop` 或 `headless`。
+Mac 或 Linux 可用：
 
 ```sh
-dsh plugin --profile web add ./novel-outline-editor-dsh-0.1.0.tgz
+python3 -B -X utf8 skills/novel-outline-editor/scripts/studio.py "$HOME/Documents/小说大纲/我的书/大纲.json" --new "我的书" --open --idle 90
 ```
 
-重载对应客户端或新开一次会话，输入「用 novel-outline-editor 检查我的第 3 章……」。插件通过 DSH 自带的技能提供器注册一项技能，不含安装脚本或额外运行依赖，沿用已配置的模型。无需 npm 账号或单独配置密钥。
+再次运行同一命令会打开原稿。Windows 可把 python 换成 pythonw.exe 作为快捷方式目标。已有三层版本只需传原 JSON 文件，迁移时自动备份。程序只在本机运行；默认使用 127.0.0.1:59573，另一本书可指定 --port 59574。关掉全部页面后空闲 90 分钟退出服务。
 
-## 它会检查什么
+- 在中间直接写。用每段的「⋯」插入、移动或删除。顶部查看历史、恢复版本或导出 TXT。切页后顶栏会出现「回到…」，一键返回刚才的页、光标和滚动位置。
+- 右边可以记本轮目标、设定和零散想法，点顶栏「笔记」按需展开，默认收起。设定每行一条。无字数和完成率要求。
+- 在正文或大纲字段里划选原句会出现小浮标，点它只打开紧凑提问浮层，可切换全书、整页、单条或划选范围，也可输入“总体评价”或自定义问题。标题旁的小标用来直接问这一页或全书；原稿边的批注小标才展开 AI 回复，回复不会自动弹出。支持针对设定、角色动机、时间线、钩子及伏笔给出“改正文 / 改大纲 / 补铺垫 / 保留”的取舍。
+- 普通聊天可用[中文](prompts/quick-start.md)或[英文](prompts/quick-start.en.md)提示词配合导出的文字。无文件能力时只能用手动传递的材料。
 
-- **追读动机**：指出哪一章、什么选择使期待落空，给出最小改法和代价。安静的日常也可以兑现承诺。
-- **重大事件的余波**：对照前后情节与情感钩子，追踪双方各自的判断和行动，检查主支线如何改变彼此的计划。
-- **铺垫和回收**：分清作者、人物、读者分别知道什么。改动节点后，列出后面需要一起改的章节。
-- **二创**：按作者指定的原作版本、改动范围和可核证据判断。保留合理的分歧；资料不足时标记待核。
-- **长篇续接**：上下文较短时一次处理一个事件，保存本轮给出的续接摘要，下次连同相关章节一起粘贴。提案和作者定案分开。
+## DeepSeek 写作助手
 
-## English quick start
+本机编辑不需要密钥。开启在线分析需要 [DeepSeek 官方 API Key](https://platform.deepseek.com/api_keys)，[按用量计费](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)。可在提问浮层的“连接设置”填入单次 Key，或设置环境变量 `DEEPSEEK_API_KEY`。不要把密钥写进小说、提示词或仓库。只连接 DeepSeek 官方 API，不接入千问或第三方中转。
 
-Paste the [standalone English prompt](prompts/quick-start.en.md) into any chat, then provide a premise or a chapter outline. For example: *Keep the sisters' reunion. Where might a reader stop, and how can the same choice advance the rescue plot and their trust?*
+- **只有点发送才联网分析。** 先在本机预览素材。局部分析可取消背景，只送指定对象和问题；否则附带作者设定、总纲及阶段要点、所关联的大纲与线索。划选只送选中的文字，未选中的稿件正文或同段其余文字不会混入背景。全书含所有已写内容。启用背景核对时，同一目标范围内作者已“不采用”或“改一下”的旧提案会作为避开项附上，避免重复推荐；不发送旧版快照或其他历史问题。跟随请求发送[结构编辑规则](skills/novel-outline-editor/references/助手纠偏.md)。
+- 结果留在本书的“笔记 → 批注记录”和原稿边的批注小标里，点批注小标才展开。修改意见先问是否采纳，不自动写回；同一段里的重复原句按准确选区替换，选区文字或位置被改动时绝不回退替换别处。可用“改一下”“不采用”尊重作者取舍，“撤回这处”也会先核对字段没有再改。失败不会自动重试。连接使用[官方 Chat Completions 接口](https://api-docs.deepseek.com/zh-cn/api/create-chat-completion)，不使用宿主模型的套餐凭据。
 
-For Agent Skills, unpack the [skill ZIP](https://github.com/lzzut/novel-outline-editor/releases/download/v0.1.0/novel-outline-editor-skill.zip) under the client's skills directory. For DeepSeek Harness, use the index or install the release tarball with the command above. The full guide and examples are in Chinese. The editor follows your requested language. Compatibility depends on the host's file and skill support; a chat prompt needs neither.
+## 从故事到章节
 
-[Editorial instructions](skills/novel-outline-editor/SKILL.md) · [MIT license](LICENSE)
+1. **总纲**：写一句话故事，单列主角所求、阻力、作者知道的真相、终局。把一个转折拆到前、中或后期。想比较写法就点“看看例子”。
+2. **阶段大纲**：先写本段目标、计划如何受阻、阶段的收获与代价。点“拆成场景”，一行建一场。
+3. **细纲**：在每个场景展开目的、阻碍、行动、关系和信息差。上层材料可以复用，不用抄来抄去。
+4. **章纲**：把多场戏排成一章，用“连读章纲”检查上一章的落点如何引出下一章，点“写正文”保留参照。所有层都可以跳过。
+
+用“整理材料”预览并导入旧稿。用“线索追踪”串起剧情钩、情感钩、关系、伏笔和支线。改动上游会列出直接或间接受影响的稿件；对照后自行决定是否改动。工具不自动重写既有正文。
+
+## 安装技能
+
+从源码复制 `skills/novel-outline-editor` 整个目录到宿主的技能目录，再输入 `$novel-outline-editor 打开我的大纲本`。Codex 可放 `~/.codex/skills/`，Claude Code 可放 `~/.claude/skills/`。DSH 在下载包目录执行 `dsh plugin --profile web add ./novel-outline-editor-dsh-0.7.0.tgz`（替换成实际 profile）。安装并不会自动启动本地应用。
+
+[共写规则](skills/novel-outline-editor/SKILL.md) · [工作底稿](skills/novel-outline-editor/references/工作底稿.md) · [结构参考](skills/novel-outline-editor/references/检查表与来源.md) · [MIT](LICENSE)
+
+## English
+
+Run `python3 -B skills/novel-outline-editor/scripts/studio.py /path/to/book.json --new "My book" --open` from the repository. This local app has a Chinese interface. Start anywhere: the whole story, an early/middle/late arc, scene beats, chapter outlines, or prose. Edits stay on disk. Select text to open a compact floating prompt, use a page title marker to ask about the page or whole book, and click an annotation marker to expand replies (replies never pop up or write back automatically). Only Send calls the paid DeepSeek official API with the selected scope. Use your official DEEPSEEK_API_KEY or a one-time key. Review, edit, decline, or undo suggestions without overwriting fields that changed since.

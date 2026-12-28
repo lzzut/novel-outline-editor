@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>小说大纲</title>
+<style>
+:root{--deep:#123f3a;--deep-2:#1d554d;--ink:#233c37;--muted:#62716a;--paper:#fffdf8;--cream:#f7f1e5;--apricot:#f1b27c;--apricot-soft:#fbf0e3;--line:#e6dac9;--line-strong:#d6c5ae;--focus:#a55b22;--shadow:0 18px 44px rgba(18,63,58,.08);--font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.75;background:radial-gradient(900px 520px at 90% -10%,rgba(241,178,124,.24),transparent 62%),radial-gradient(760px 480px at -5% 24%,rgba(29,85,77,.09),transparent 64%),var(--cream);-webkit-font-smoothing:antialiased}
+button,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}::selection{background:#f6d7ba}
+h1,.level-title,.discuss-title,.beat-title,.note-title,.q-text{margin:0;color:var(--deep)}
+h1,.facts-list li,.summary,.beat-title,.beat-text,.empty-hint,.note-title,.note-text,.q-text,.hint,.option-text{white-space:pre-line;overflow-wrap:anywhere}
+.page{width:min(1100px,calc(100% - 40px));margin:0 auto;padding:34px 0 48px}
+.masthead,.brand,.discuss-head,.level-head,.reply-actions{display:flex;align-items:center}
+.masthead{justify-content:space-between;gap:16px;margin-bottom:18px}
+.brand{gap:12px;min-width:0}
+.brand-icon{width:42px;height:42px;flex:0 0 auto;filter:drop-shadow(0 4px 6px rgba(18,63,58,.14))}
+h1{font-size:clamp(1.55rem,3.8vw,2.05rem);font-weight:800;line-height:1.28;letter-spacing:.02em}
+.export,.copy-btn,.tab{border-radius:999px;font-weight:700;line-height:1.3;transition:background .18s,color .18s}
+.export{flex:0 0 auto;border:1px solid #e3a36d;padding:10px 18px;background:var(--apricot);color:#2b2a1e;font-size:14.5px;white-space:nowrap;box-shadow:0 5px 14px rgba(180,114,54,.16)}
+.export:hover{background:#eda369}
+.tabs{display:flex;width:fit-content;max-width:100%;gap:4px;margin-bottom:22px;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(255,252,246,.82);box-shadow:0 4px 14px rgba(18,63,58,.04)}
+.tab{border:0;padding:9px 22px;background:transparent;color:#52645d;font-size:15px;font-weight:600;line-height:1.35;white-space:nowrap}
+.tab:hover{background:var(--apricot-soft);color:var(--deep)}
+.tab[aria-selected="true"]{background:var(--deep);color:#fff8ec;box-shadow:0 4px 10px rgba(18,63,58,.18)}
+.workspace{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+.workspace.solo{grid-template-columns:minmax(0,1fr)}
+.main-col{min-width:0}
+.facts{margin-bottom:18px;padding:16px 18px;border:1px solid #efdfca;border-radius:18px;background:linear-gradient(135deg,#fdf6eb,#faf0e1)}
+.mini-title{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:var(--deep);font-size:13px;font-weight:800;letter-spacing:.12em}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--apricot)}
+.facts-list{display:grid;gap:5px;margin:0;padding:0;list-style:none}
+.facts-list li{position:relative;padding-left:15px;color:#3d514b;font-size:15.5px;line-height:1.75}
+.facts-list li::before{content:"";position:absolute;left:1px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--apricot)}
+.sheet,.discuss{border:1px solid rgba(214,197,174,.8);border-radius:24px;background:var(--paper);box-shadow:var(--shadow)}
+.sheet{padding:28px 30px 30px}
+.panel{border-radius:12px}.panel:focus-visible{outline-offset:-4px}
+.level-head{gap:12px;margin:0 0 16px}
+.level-title{font-size:1.32rem;font-weight:800;line-height:1.35}
+.level-rule{flex:1;height:1px;background:linear-gradient(to right,var(--line-strong),transparent)}
+.level-count{color:var(--muted);font-size:12.5px;letter-spacing:.03em;white-space:nowrap}
+.summary{margin:0 0 22px;padding:12px 16px;border-left:3px solid var(--apricot);border-radius:0 12px 12px 0;background:#fbf5ea;color:#40564f;font-size:15.5px;line-height:1.82}
+.outline{margin:0;padding:0;list-style:none}
+.beat{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:14px;padding-bottom:26px}
+.beat:last-child{padding-bottom:0}
+.beat-rail{position:relative;display:flex;justify-content:center}
+.beat-rail::after{content:"";position:absolute;left:50%;top:33px;bottom:0;width:2px;transform:translateX(-50%);border-radius:2px;background:linear-gradient(to bottom,#d8c7b2,#eadfce)}
+.beat:last-child .beat-rail::after{display:none}
+.beat-num{position:relative;z-index:1;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff8ec;font-size:12.5px;font-weight:700;line-height:1;box-shadow:0 0 0 4px var(--paper)}
+.beat-head{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;min-height:28px}
+.beat-title{font-size:17.5px;font-weight:700;line-height:1.5}
+.status{display:inline-flex;align-items:center;padding:2px 9px;border:1px solid #ecd5bc;border-radius:999px;background:#f6e8d8;color:#865526;font-size:12px;font-weight:600;line-height:1.55;letter-spacing:.02em;white-space:nowrap}
+.status--done{border-color:#cfe0d6;background:#e7f0ea;color:#1f5a4f}.status--idea{border-color:#f1d7b8;background:#fdf0df;color:#8a521f}
+.beat-text{margin:6px 0 0;color:#344b45;font-size:16px;line-height:1.9}
+.empty-hint{margin:4px 0 0;padding:18px;border:1px dashed var(--line-strong);border-radius:14px;background:#fcf8f0;color:var(--muted);font-size:15px;line-height:1.8}
+.discuss{position:relative;padding:22px 24px;border-top:4px solid var(--apricot);background:linear-gradient(180deg,#fffdf8,#fff9f0)}
+.discuss-head{gap:11px;margin-bottom:18px}
+.cat{width:58px;height:58px;flex:0 0 auto;filter:drop-shadow(0 3px 4px rgba(122,80,43,.13))}
+.card-kicker{margin:0 0 1px;color:#8a5a31;font-size:12px;font-weight:700;letter-spacing:.12em}
+.discuss-title{font-size:1.25rem;font-weight:800;line-height:1.3}
+.micro-title{margin:0 0 10px;color:var(--deep-2);font-size:12.5px;font-weight:700;letter-spacing:.09em}
+.notes{margin-bottom:20px}
+.note + .note{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.note-title{font-size:16px;font-weight:700;line-height:1.55}
+.note-text{margin:0;color:#435850;font-size:15px;line-height:1.85}
+.question-box{padding-top:20px;border-top:1px dashed var(--line-strong)}
+.notes[hidden] + .question-box{padding-top:0;border-top:0}
+.q-text{margin-bottom:12px;font-size:17px;font-weight:700;line-height:1.65}
+.hint{margin:8px 0 0;color:var(--muted);font-size:13.5px;line-height:1.7}
+.options{display:grid;gap:9px;margin-top:12px}.options:empty{display:none}
+.option{position:relative;display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border:1.5px solid var(--line);border-radius:13px;background:#fffdf9;color:#314944;font-size:15px;line-height:1.65;cursor:pointer}
+.option:hover{border-color:#dcb18a;background:#fffaf2}
+.option input{position:absolute;width:1px;height:1px;opacity:0}
+.option-mark{display:grid;place-items:center;flex:0 0 auto;width:18px;height:18px;margin-top:2px;border:1.5px solid #aebbb4;border-radius:50%;background:#fff}
+.option-mark::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--deep);transform:scale(0);transition:transform .16s}
+.option input:checked + .option-mark{border-color:var(--deep);background:#f0f7f3}.option input:checked + .option-mark::after{transform:scale(1)}
+.option:has(input:checked){border-color:var(--deep);background:#f1f7f3;box-shadow:inset 0 0 0 1px rgba(18,63,58,.07)}
+.option input:focus-visible + .option-mark{outline:3px solid var(--focus);outline-offset:2px}
+.option-text{display:block;min-width:0}
+.option input:checked ~ .option-text{color:var(--deep);font-weight:600}
+.field-label{display:block;margin:16px 0 7px;color:var(--deep-2);font-size:13.5px;font-weight:700;letter-spacing:.03em}
+#reply-text,#copy-fallback{display:block;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:13px;background:#fffdf9;color:var(--ink);font:inherit;font-size:16px;line-height:1.7;resize:vertical}
+#reply-text{min-height:112px}#reply-text::placeholder{color:#8f887c}
+#reply-text:focus{border-color:var(--deep-2);box-shadow:0 0 0 3px rgba(29,85,77,.14)}
+#copy-fallback{min-height:72px;margin-top:10px;border-style:dashed;border-color:#caa077;background:#fff7ea;font-size:14px}
+.reply-actions{flex-wrap:wrap;gap:10px 12px;margin-top:12px}
+.copy-btn{min-height:42px;border:0;padding:10px 18px;background:var(--deep);color:#fff8ec;font-size:14.5px;box-shadow:0 4px 10px rgba(18,63,58,.16)}
+.copy-btn:hover:not(:disabled){background:var(--deep-2)}.copy-btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+.copy-status{flex:1;min-width:150px;margin:0;color:var(--deep-2);font-size:13px;line-height:1.6}
+.copy-status.ok{color:#1f5a4f}.copy-status.error{color:#a3542c}
+.disclaimer{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:#fbf2e5;color:#7a5635;font-size:13px;line-height:1.75}
+@media (max-width:820px){.workspace{grid-template-columns:minmax(0,1fr)}.discuss{position:static}.tabs{width:100%}.tab{flex:1;padding:9px 8px}}
+@media (max-width:520px){
+  .page{width:calc(100% - 28px);padding:22px 0 34px}.masthead{gap:10px;margin-bottom:14px}.brand{gap:9px}.brand-icon{width:38px;height:38px}
+  .export{padding:9px 14px;font-size:13.5px}.tabs{margin-bottom:16px}.sheet{padding:22px 18px 24px;border-radius:20px}.facts{padding:14px 15px;border-radius:16px}.discuss{padding:20px 18px;border-radius:20px}
+}
+.navrow{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:19px}
+.navrow .tabs{margin-bottom:0}
+.jump,.deselect{color:var(--deep-2);font-size:14px;font-weight:600;border:0;background:none;padding:5px;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+.jump{display:none}.discuss{scroll-margin-top:14px}.field-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 6px}.field-row .field-label{margin:0}
+.reply-actions .copy-btn{width:100%}.copy-status:empty{display:none}.disclaimer{padding:0;margin-top:9px;background:none;color:var(--muted)}
+.note + .note{margin-top:12px;padding-top:12px}
+@media(max-width:820px){.jump{display:inline-block}.navrow .tabs{width:auto;flex:1}.navrow .tab{padding-inline:5px}.navrow{gap:5px}.discuss{position:static}.beat-text{line-height:1.8}.tab,.jump{font-size:14px}}
+@media(max-width:360px){.tab,.jump{font-size:13px}.navrow .tabs{gap:0;padding:3px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="5" width="40" height="38" rx="10" fill="#123f3a"/>
+        <path d="M10 11h11c2.2 0 4 1.8 4 4v21c-1.5-1.2-3.4-1.8-5.4-1.8H10z" fill="#fff8ea"/>
+        <path d="M38 11H27c-2.2 0-4 1.8-4 4v21c1.5-1.2 3.4-1.8 5.4-1.8H38z" fill="#f5e8d4"/>
+        <path d="M24 15v21" fill="none" stroke="#d8c6ad" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M14 17h7M14 21h8M14 25h6M28 31h5.5" fill="none" stroke="#cbb9a1" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M29.5 8.5H36v16l-3.25-2.8-3.25 2.8z" fill="#f1b27c"/>
+      </svg>
+      <h1 id="book-title"></h1>
+    </div>
+    <button id="export-btn" class="export" type="button">导出 TXT</button>
+  </header>
+  <div class="navrow"><div id="tabs" class="tabs" role="tablist" aria-label="大纲层次"></div><a class="jump" id="jump" href="#discuss">聊一聊 ↓</a></div>
+  <main id="workspace" class="workspace">
+    <div class="main-col">
+      <section id="facts" class="facts" aria-labelledby="facts-title" hidden>
+        <h2 id="facts-title" class="mini-title"><span class="dot" aria-hidden="true"></span>你已定下</h2>
+        <ul id="facts-list" class="facts-list"></ul>
+      </section>
+      <div id="panels" class="sheet"></div>
+    </div>
+    <aside id="discuss" class="discuss" aria-labelledby="discuss-title" hidden>
+      <div class="discuss-head">
+        <svg class="cat" viewBox="0 0 76 76" aria-hidden="true">
+          <path d="M16 35C11 25 10 15 13 8c9 2 16 7 21 14M60 35c5-10 6-20 3-27-9 2-16 7-21 14" fill="#e7a268"/>
+          <path d="M18.5 30c-2.5-6-3-12-2-16 5 2 9 4 12 8M57.5 30c2.5-6 3-12 2-16-5 2-9 4-12 8" fill="#f8d9bd"/>
+          <ellipse cx="38" cy="45" rx="27" ry="24" fill="#f7d5b2"/>
+          <path d="M31 26l2 6M38 24v6M45 26l-2 6M46 45c2.4-2.4 5.6-2.4 8 0" fill="none" stroke="#e2a06f" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="20" cy="50" r="4.5" fill="#f0ad8a" opacity=".55"/><circle cx="56" cy="50" r="4.5" fill="#f0ad8a" opacity=".55"/>
+          <ellipse cx="29" cy="44" rx="3.3" ry="4.3" fill="#173f3a"/><circle cx="28" cy="42.5" r="1.15" fill="#fffaf0"/>
+          <path d="M46 45c2.4-2.4 5.6-2.4 8 0" fill="none" stroke="#173f3a" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M35.6 50.2h4.8L38 53z" fill="#c97555"/>
+          <path d="M38 53c-.5 2-2.2 2.8-4 2.1M38 53c.5 2 2.2 2.8 4 2.1" fill="none" stroke="#8c563b" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M10 47l7 1.2M9 54l8-.2M13 60l6-2M66 47l-7 1.2M67 54l-8-.2M63 60l-6-2" fill="none" stroke="#bb7d54" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
+        </svg>
+        <div><p class="card-kicker">还没写进大纲</p><h2 id="discuss-title" class="discuss-title">我的建议</h2></div>
+      </div>
+      <section id="notes-section" class="notes" aria-labelledby="notes-title" hidden>
+        <h3 id="notes-title" class="micro-title" hidden>编辑建议</h3>
+        <div id="notes-list"></div>
+      </section>
+      <section id="question-box" class="question-box" aria-labelledby="question-text" hidden>
+        <div role="group" aria-labelledby="question-text">
+          <h3 id="question-text" class="q-text"></h3>
+          <p id="question-hint" class="hint" hidden></p>
+          <div id="options" class="options"></div>
+        </div>
+        <div class="field-row"><label class="field-label" for="reply-text">你的想法</label><button type="button" class="deselect" id="deselect" hidden>取消选择</button></div>
+        <textarea id="reply-text" rows="3" placeholder="不选也可以，按你的想法写…"></textarea>
+        <textarea id="copy-fallback" rows="3" readonly aria-label="待手动复制的回复" hidden></textarea>
+        <div class="reply-actions">
+          <button id="copy-btn" class="copy-btn" type="button" disabled>复制回复</button>
+          <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+        </div>
+        <p class="disclaimer">选项不会改动大纲。复制后发到聊天里，或直接在聊天里说。</p>
+      </section>
+    </aside>
+  </main>
+</div>
+<script id="book" type="application/json">__OUTLINE_DATA__</script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id), el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+  const s = v => typeof v === 'string' ? v : '', fallback = ['总纲', '前期大纲', '细纲'];
+  let book;
+  try { book = JSON.parse($('book').textContent); } catch (e) { $('book-title').textContent = '大纲数据未载入'; return; }
+  const levels = Array.isArray(book.levels) ? book.levels : [], q = book.question || {};
+  const facts = Array.isArray(book.facts) ? book.facts.filter(f => typeof f === 'string' && f.trim()) : [];
+  const notes = (Array.isArray(book.notes) ? book.notes : []).filter(n => n && (s(n.title).trim() || s(n.text).trim()));
+  const questionText = s(q.text), hasQuestion = questionText.trim() !== '';
+  const options = hasQuestion && Array.isArray(q.options) ? q.options.filter(o => typeof o === 'string' && o.trim()) : [];
+  const title = s(book.title) || '小说大纲', focus = Number.isInteger(book.focus) && book.focus >= 0 && book.focus < levels.length ? book.focus : 0;
+  const levelName = (lv, i) => s(lv.name) || fallback[i] || `第${i + 1}层`;
+  document.title = title; $('book-title').textContent = title;
+
+  if (facts.length) { $('facts').hidden = false; $('facts-list').replaceChildren(...facts.map(f => el('li', '', f))); }
+
+  let active = focus;
+  const panels = [];
+  levels.forEach((level, i) => {
+    const tab = el('button', 'tab', levelName(level, i));
+    tab.type = 'button'; tab.id = `tab-${i}`; tab.setAttribute('role', 'tab'); tab.setAttribute('aria-controls', `panel-${i}`);
+    tab.addEventListener('click', () => selectTab(i)); $('tabs').append(tab);
+    const items = Array.isArray(level.items) ? level.items : [], summary = s(level.summary);
+    const panel = el('section', 'panel'); panel.id = `panel-${i}`; panel.tabIndex = 0; panel.hidden = i !== focus;
+    panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', `tab-${i}`);
+    const head = el('div', 'level-head'); head.append(el('h2', 'level-title', levelName(level, i)), el('span', 'level-rule'));
+    if (items.length) head.append(el('span', 'level-count', `共 ${items.length} 条`));
+    panel.append(head);
+    if (summary.trim()) panel.append(el('p', 'summary', summary));
+    if (!items.length) {
+      panel.append(el('p', 'empty-hint', summary.trim() ? '这一层的具体条目还没展开，回聊天里我们继续一起补。' : '这一层还没展开，回聊天里我们接着一起写。'));
+    } else {
+      const ol = el('ol', 'outline');
+      items.forEach((item, idx) => {
+        const li = el('li', 'beat'), rail = el('div', 'beat-rail'); rail.append(el('span', 'beat-num', String(idx + 1)));
+        const body = el('div', 'beat-body'), itTitle = s(item.title), status = s(item.status);
+        if (itTitle || status) {
+          const row = el('div', 'beat-head');
+          if (itTitle) row.append(el('h3', 'beat-title', itTitle));
+          if (status) row.append(el('span', 'status' + (['已写','已定','你已定','写到这里','你留的安排'].includes(status) ? ' status--done' : status === '暂拟' ? ' status--idea' : ''), status));
+          body.append(row);
+        }
+        if (s(item.text)) body.append(el('p', 'beat-text', item.text));
+        li.append(rail, body); ol.append(li);
+      });
+      panel.append(ol);
+    }
+    $('panels').append(panel); panels.push(panel);
+  });
+
+  function selectTab(i) {
+    active = i;
+    [...$('tabs').children].forEach((tab, j) => { const on = j === i; tab.setAttribute('aria-selected', on ? 'true' : 'false'); tab.tabIndex = on ? 0 : -1; });
+    panels.forEach((panel, j) => { panel.hidden = j !== i; });
+  }
+  if (levels.length) selectTab(focus);
+  $('tabs').addEventListener('keydown', e => {
+    const count = panels.length; if (!count) return;
+    let next = active;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (active + 1) % count;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (active - 1 + count) % count;
+    else if (e.key === 'Home') next = 0; else if (e.key === 'End') next = count - 1; else return;
+    e.preventDefault(); selectTab(next); $('tabs').children[next].focus();
+  });
+
+  const shownNotes = notes;
+  if (shownNotes.length) {
+    $('notes-section').hidden = false;
+    $('notes-list').replaceChildren(...shownNotes.map(n => {
+      const art = el('article', 'note');
+      if (s(n.title).trim()) art.append(el('h4', 'note-title', s(n.title)));
+      if (s(n.text).trim()) art.append(el('p', 'note-text', s(n.text)));
+      return art;
+    }));
+  }
+  $('discuss').hidden = !shownNotes.length && !hasQuestion;
+  $('jump').hidden = $('discuss').hidden;
+  if ($('discuss').hidden) $('workspace').classList.add('solo');
+  $('question-box').hidden = !hasQuestion;
+  if (hasQuestion) {
+    $('question-text').textContent = questionText;
+    if (s(q.hint).trim()) { $('question-hint').hidden = false; $('question-hint').textContent = s(q.hint); }
+  }
+
+  const storageKey = hasQuestion ? `outlineDraft:${book.id}:${q.id}` : '', state = { choice: '', text: '' };
+  if (hasQuestion) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+      if (saved && typeof saved === 'object') { if (options.includes(saved.choice)) state.choice = saved.choice; if (typeof saved.text === 'string') state.text = saved.text; }
+    } catch (e) {}
+  }
+  $('options').replaceChildren(...options.map(opt => {
+    const label = el('label', 'option'), input = document.createElement('input');
+    input.type = 'radio'; input.name = 'outline-reply'; input.value = opt; input.checked = opt === state.choice;
+    label.append(input, el('span', 'option-mark'), el('span', 'option-text', opt)); return label;
+  }));
+  const reply = $('reply-text'), copyBtn = $('copy-btn'), copyFallback = $('copy-fallback'), copyStatus = $('copy-status');
+  reply.value = state.text;
+  const replyText = () => {
+    if (!state.choice && !state.text.trim()) return '';
+    const lines = ['《' + title + '》 · ' + questionText];
+    if (state.choice) lines.push('我选：' + state.choice);
+    if (state.text.trim()) lines.push('我的想法：' + state.text.trim());
+    return lines.join('\n');
+  };
+  const syncCopy = () => { copyBtn.disabled = !replyText(); $('deselect').hidden = !state.choice; };
+  const saveDraft = () => { if (!hasQuestion) return; try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (e) {} };
+  const draftChanged = () => { saveDraft(); syncCopy(); copyFallback.hidden = true; copyFallback.value = ''; copyStatus.textContent = ''; copyStatus.className = 'copy-status'; };
+  $('options').addEventListener('change', e => { if (e.target && e.target.name === 'outline-reply') { state.choice = e.target.checked ? e.target.value : ''; draftChanged(); } });
+  $('deselect').addEventListener('click', () => {
+    state.choice = '';
+    $('options').querySelectorAll('input').forEach(input => { input.checked = false; });
+    draftChanged(); reply.focus();
+  });
+  reply.addEventListener('input', () => { state.text = reply.value; draftChanged(); });
+  syncCopy();
+
+  copyBtn.addEventListener('click', async () => {
+    const txt = replyText(); if (!txt) return;
+    let ok = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) { try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {} }
+    if (!ok) {
+      const tmp = document.createElement('textarea'); tmp.value = txt; tmp.readOnly = true; tmp.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.append(tmp); tmp.select(); try { ok = document.execCommand('copy'); } catch (e) { ok = false; } tmp.remove();
+    }
+    if (ok) { copyFallback.hidden = true; copyStatus.textContent = '已复制，回聊天里粘贴给我吧。'; copyStatus.className = 'copy-status ok'; }
+    else { copyFallback.value = txt; copyFallback.hidden = false; copyFallback.focus(); copyFallback.select(); copyStatus.textContent = '复制没有成功，已选中上面的文字，请手动复制。'; copyStatus.className = 'copy-status error'; }
+  });
+
+  $('export-btn').addEventListener('click', () => {
+    const out = [title];
+    if (facts.length) out.push('', '【已定】', ...facts.map(f => `- ${f}`));
+    levels.forEach((level, i) => {
+      const items = Array.isArray(level.items) ? level.items : [], summary = s(level.summary);
+      out.push('', `【${levelName(level, i)}】`);
+      if (summary.trim()) out.push(`摘要：${summary}`);
+      if (!items.length) out.push(summary.trim() ? '（具体条目尚未展开）' : '（本层尚未展开）');
+      items.forEach((item, j) => {
+        const itTitle = s(item.title), st = s(item.status);
+        out.push(`${j + 1}. ${itTitle}${st ? `（${st}）` : ''}`);
+        if (s(item.text)) out.push(item.text);
+        if (j < items.length - 1) out.push('');
+      });
+    });
+    out.push('', '【编辑建议】');
+    if (notes.length) notes.forEach((n, i) => { if (i) out.push(''); out.push(`${i + 1}. ${s(n.title)}`.trim()); if (s(n.text)) out.push(n.text); });
+    else out.push('（暂无）');
+    if (hasQuestion) {
+      out.push('', '【问题与待定想法】', `问题：${questionText}`);
+      if (s(q.hint).trim()) out.push(`提示：${s(q.hint)}`);
+      if (options.length) out.push('选项：', ...options.map((opt, i) => `${String.fromCharCode(65 + i)}. ${opt}`));
+      out.push(`我的选择：${state.choice || '（未选择）'}`, '补充想法：', state.text.trim() || '（暂无）');
+    }
+    const blob = new Blob(['\uFEFF', out.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = `${title.replace(/[\\/:*?"<>|]/g, '_').trim() || '小说大纲'}.txt`;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+})();
+</script>
+</body>
+</html>
